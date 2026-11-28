@@ -64,9 +64,9 @@ and `get_workflow_guide` returns its steps.
 | `get_usage_summary`                 | The Audience Manager or contract, the data scale (records and price), this month's recognised visitors, the bookings outside the site and the invoice (paid and enterprise accounts)                                                              | none          |
 | `list_conversations`                | Paginated widget conversations with counts + first message                                                                                                                                                                                        | analytics     |
 | `get_conversation`                  | Full transcript of one conversation                                                                                                                                                                                                               | analytics     |
-| `get_bsr_customer_insights`         | BSR distribution + socio-demographics of the customer's own base (postcode upload)                                                                                                                                                                | insights      |
-| `get_bsr_visitor_insights`          | BSR distribution + socio-demographics of website visitors                                                                                                                                                                                         | insights      |
-| `get_bsr_report`                    | Latest AI-generated BSR report (markdown)                                                                                                                                                                                                         | insights      |
+| `get_bsr_customer_insights`         | BSR distribution + socio-demographics of the customer's own base (postcode upload; the profile on paid accounts)                                                                                                                                  | insights      |
+| `get_bsr_visitor_insights`          | BSR distribution + socio-demographics of website visitors (the profile on paid accounts)                                                                                                                                                          | insights      |
+| `get_bsr_report`                    | Latest AI-generated BSR report (markdown; paid accounts)                                                                                                                                                                                          | insights      |
 | `lookup_postcode_bsr_segment`       | Dutch postcode(s) → BSR segment via the public API (metered on the tenant's API key)                                                                                                                                                              | insights      |
 | `get_public_api_info`               | Base URL, auth and endpoint map of the public REST API                                                                                                                                                                                            | none          |
 | `generate_content`                  | Write web copy per BSR segment or a blog article, from the customer's pages or from a brief (needs studio EDIT rights + mcp:write)                                                                                                                | studio        |
@@ -168,7 +168,9 @@ and `get_workflow_guide` returns its steps.
   were or were not recognised.
 - **"What do my customers look like?"** → `get_bsr_customer_insights` +
   `get_bsr_report`; compare against `get_bsr_visitor_insights` to spot gaps
-  between the customer base and site traffic.
+  between the customer base and site traffic. On a free account the profile
+  fields and the report come back null: they are part of a paid account, so
+  say that and stick to the distribution.
 - **"Segment this address list"** → `lookup_postcode_bsr_segment` with up to
   200 postcodes per call. This is metered (1 credit per non-cached lookup):
   tell the user before running large batches.
