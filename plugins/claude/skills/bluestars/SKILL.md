@@ -140,6 +140,8 @@ and `get_workflow_guide` returns its steps.
 | `create_partner_customer`           | Partners: create a new customer account under your agency                                                                                                                                                     | none          |
 | `list_partner_members`              | Partner admins: who at your agency can reach your customers                                                                                                                                                   | none          |
 | `manage_partner_member`             | Partner admins: invite a colleague, change a role, or remove someone                                                                                                                                          | none          |
+| `get_main_contact`                  | Who gets Bluestars' requests about this account, and who can be chosen                                                                                                                                        | none          |
+| `set_main_contact`                  | Choose who gets Bluestars' requests about this account                                                                                                                                                        | none          |
 
 ## Typical workflows
 
